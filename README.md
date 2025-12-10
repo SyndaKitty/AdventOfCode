@@ -2,16 +2,17 @@
 My solutions to the Advent of Code challenges.
 
 ## 2025
-### C# [4/50]
+### C# [6/50]
 |Sun|Mon|Tue|Wed|Thu|Fri|Sat|
 |---|---|---|---|---|---|---|
-||[1 ⭐⭐][2025d1csharp]|[2 ⭐⭐][2025d2csharp]|3 ☆☆|4 ☆☆|5 ☆☆|6 ☆☆|
+||[1 ⭐⭐][2025d1csharp]|[2 ⭐⭐][2025d2csharp]|[3 ⭐⭐][2025d3csharp]|4 ☆☆|5 ☆☆|6 ☆☆|
 7 ☆☆|8 ☆☆|9 ☆☆|10 ☆☆|11 ☆☆|12 ☆☆|13 ☆☆|
 14 ☆☆|15 ☆☆|16 ☆☆|17 ☆☆|18 ☆☆|19 ☆☆|20 ☆☆|
 21 ☆☆|22 ☆☆|23 ☆☆|24 ☆☆|25 ☆☆|
 
 [2025d1csharp]: https://github.com/SyndaKitty/AdventOfCode/blob/master/2025/C%23/day01/Program.cs
 [2025d2csharp]: https://github.com/SyndaKitty/AdventOfCode/blob/master/2025/C%23/day02/Program.cs
+[2025d3csharp]: https://github.com/SyndaKitty/AdventOfCode/blob/master/2025/C%23/day03/Program.cs
 
 ## 2024
 ### C# [32/50]
