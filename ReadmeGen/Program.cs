@@ -3,7 +3,7 @@ using System.Text;
 
 const int DecemberDays = 25;
 
-var readmePath = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..\\..\\..\\..\\README.md"));
+var readmePath = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../README.md"));
 
 var text = File.ReadAllText("Tally.txt").Replace("\r", "");
 var years = text.Split("\n\n");
