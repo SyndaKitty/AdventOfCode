@@ -105,10 +105,6 @@ Map BuildMap(int startingId, Dictionary<int, HashSet<int>> connectionLookup)
             var left = map.GetID((x - 1, y));
             var down = map.GetID((x, y - 1));
             int id = connectionLookup[left].Intersect(connectionLookup[down]).FirstOrDefault(c => !map.HasID(c));
-            if (id == 0)
-            {
-                continue;
-            }
             map.AddID((x, y), id);
         }
     }
