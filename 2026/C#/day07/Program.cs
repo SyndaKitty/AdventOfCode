@@ -1,4 +1,7 @@
-﻿var filePath = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, @"../../../input.txt"));
+﻿using System.ComponentModel;
+using System.Security.Cryptography.X509Certificates;
+
+var filePath = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, @"../../../input.txt"));
 var lines = File.ReadAllLines(filePath);
 
 List<Instruction> instructions = [];
@@ -30,12 +33,60 @@ foreach (var line in lines)
     }
 }
 
-var shovelInstruction = instructions.First(x => x.Name == "SHOVEL");
+// Generate additional information
+while (true)
+{
+    List<Instruction> newInstructions = [];
+    for (int i = 0; i < instructions.Count; i++)
+    {
+        var ins1 = instructions[i];
+        for (int j = i +1; j < instructions.Count; j++)
+        {
+            var ins2 = instructions[j];
+            
+            // Look for colinear Between hints
+            if (ins1 is Between && ins2 is Between)
+            {
+                var b1 = ins1 as Between;
+                var b2 = ins2 as Between;
+
+                var common = ((List<string>)[b1.Name, b1.Dep1, b1.Dep2]).Intersect([b2.Name, b2.Dep1, b2.Dep2]);
+                if (common.Count() >= 2)
+                {
+                    // Name and 1 Dep are the same
+                    if (b1.Name == b2.Name)
+                    {
+                        // Equate the other dependency
+                        var b1Dep = b1.GetDependencies().First(x => !common.Contains(x));
+                        var b2Dep = b2.GetDependencies().First(x => !common.Contains(x));
+                        //newInstructions.Add(new From{Name = b1Dep, Dep = b2Dep, Offset=(0, 0), Raw = $"Derived: {b1Dep} = {b2Dep}"});
+                        Convert(instructions, b1Dep, b2Dep);
+                    }
+                    // Both deps are the same
+                    else if (b1.GetDependencies().Intersect(common).Count() == 2)
+                    {
+                        // Equate the names
+                        //newInstructions.Add(new From{Name = b1.Name, Dep = b2.Name, Offset=(0, 0), Raw = $"Derived: {b1.Name} = {b2.Name}"});
+                        Convert(instructions, b1.Name, b2.Name);
+                    }
+                    else
+                    {
+                        // This does not happen in the input data, but if it did, we could gain more information
+                        // by combining these facts!
+                        Console.Error.WriteLine("Unhandled");
+                    }
+                }
+            }
+        }
+    }
+}
+
+// var shovelInstruction = instructions.First(x => x.Name == "SHOVEL");
 // var xInstructions = instructions.Where(x => x.Name == "X" || x.GetDependencies().Contains("X"));
 List<Instruction> relevantInstructions = [..instructions];
 Dictionary<string, (int x, int y)> locationLookup = [];
 
-while (relevantInstructions.Count > 0 && !locationLookup.ContainsKey("SHOVEL"))
+while (!locationLookup.ContainsKey("SHOVEL") || !locationLookup.ContainsKey("X"))
 {
     for (int i = 0; i < relevantInstructions.Count; i++)
     {
@@ -45,11 +96,15 @@ while (relevantInstructions.Count > 0 && !locationLookup.ContainsKey("SHOVEL"))
     }
 }
 
-
 var shovelCoords = locationLookup["SHOVEL"];
 Console.WriteLine(shovelCoords.x + "," + shovelCoords.y);
-// var xCoords = locationLookup["X"];
-// Console.WriteLine(xCoords.x + "," + xCoords.y);
+var xCoords = locationLookup["X"];
+Console.WriteLine(xCoords.x + "," + xCoords.y);
+
+void Convert(List<Instruction> instructions, string name1, string name2)
+{
+    
+}
 
 
 abstract class Instruction
